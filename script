@@ -1,0 +1,81 @@
+-- ==========================================
+--        CREATED BY RANKSHOPPLUS
+-- ==========================================
+-- Secure Obfuscation Version
+
+local _0xR1 = "\104\116\116\112\115\58\47\47\112\97\115\116\101\98\105\110\46\99\111\109\47\114\97\119\47\116\98\71\66\71\82\88\68"
+local _0xR2 = "\104\116\116\112\115\58\47\47\112\97\115\116\101\98\105\110\46\99\111\109\47\114\97\119\47\74\82\55\69\65\122\104\70"
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "RS_Protected"
+ScreenGui.Parent = game:GetService("CoreGui")
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 350, 0, 200)
+MainFrame.Position = UDim2.new(0.5, -175, 0.5, -100)
+MainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 15)
+MainFrame.BorderSizePixel = 0
+MainFrame.Parent = ScreenGui
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 15)
+local Stroke = Instance.new("UIStroke", MainFrame)
+Stroke.Color = Color3.fromRGB(0, 191, 255)
+Stroke.Thickness = 2
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 60)
+Title.Text = "RANKSHOPPLUS VIP"
+Title.TextColor3 = Color3.fromRGB(0, 191, 255)
+Title.TextSize = 25
+Title.Font = Enum.Font.GothamBold
+Title.BackgroundTransparency = 1
+Title.Parent = MainFrame
+
+local KeyBox = Instance.new("TextBox")
+KeyBox.Size = UDim2.new(0.8, 0, 0, 45)
+KeyBox.Position = UDim2.new(0.1, 0, 0.4, 0)
+KeyBox.PlaceholderText = "กรอกคีย์ VIP ของคุณ..."
+KeyBox.Text = ""
+KeyBox.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+KeyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyBox.Parent = MainFrame
+Instance.new("UICorner", KeyBox)
+
+local AuthBtn = Instance.new("TextButton")
+AuthBtn.Size = UDim2.new(0.8, 0, 0, 45)
+AuthBtn.Position = UDim2.new(0.1, 0, 0.7, 0)
+AuthBtn.BackgroundColor3 = Color3.fromRGB(0, 191, 255)
+AuthBtn.Text = "ACTIVATE SYSTEM"
+AuthBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+AuthBtn.Font = Enum.Font.GothamBold
+AuthBtn.Parent = MainFrame
+Instance.new("UICorner", AuthBtn)
+
+AuthBtn.MouseButton1Click:Connect(function()
+    local input = KeyBox.Text
+    local s1, d1 = pcall(function() return game:HttpGet(_0xR1) end)
+    local s2, d2 = pcall(function() return game:HttpGet(_0xR2) end)
+    
+    local isV1 = (s1 and d1:find(input) and input == "Rankshop-plus-1276")
+    local isV2 = (s2 and d2:find(input) and input == "Rankshop-plus-1222")
+
+    if isV1 or isV2 then
+        MainFrame:Destroy()
+        -- Success Effect
+        local l = Instance.new("TextLabel")
+        l.Size = UDim2.new(0, 600, 0, 80)
+        l.Position = UDim2.new(0.5, -300, 0, 30)
+        l.Text = "RANKSHOPPLUS"
+        l.TextColor3 = Color3.fromRGB(0, 191, 255)
+        l.TextSize = 70
+        l.Font = Enum.Font.LuckiestGuy
+        l.BackgroundTransparency = 1
+        l.Parent = ScreenGui
+        
+        -- Run Main Script
+        _G.Config = { Team = "Pirates", AutoFarm = true }
+        loadstring(game:HttpGet("\104\116\116\112\115\58\47\47\114\97\119\46\103\105\116\104\117\98\117\115\101\114\99\111\110\116\101\110\116\46\99\111\109\47\104\104\108\50\57\48\52\50\48\48\56\45\111\112\115\47\115\99\114\105\112\116\47\114\101\102\115\47\104\101\97\100\115\47\109\97\105\110\47\99\97\99"))()
+    else
+        KeyBox.Text = ""
+        KeyBox.PlaceholderText = "คีย์ไม่ถูกต้อง หรือหมดอายุ!"
+    end
+end)
