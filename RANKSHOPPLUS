@@ -1,0 +1,32 @@
+-- [[ RANKSHOPPLUS VIP KEY SYSTEM ]] --
+
+local KeyAuthApp = {
+    name = "Bumball451533's Application",
+    ownerid = "p4upXvQdWj",
+    secret = "6898d009228801f99c15810237da8df8df622c6082697813a34a2608316c49c7",
+    version = "1.0"
+}
+
+-- [[ โหลด Library KeyAuth สำหรับ Roblox ]] --
+local KeyAuth = loadstring(game:HttpGet("https://raw.githubusercontent.com/KeyAuth/KeyAuth-Roblox-Lib/main/main.lua"))()
+
+KeyAuth:init(KeyAuthApp.name, KeyAuthApp.ownerid, KeyAuthApp.secret, KeyAuthApp.version)
+
+-- [[ ฟังก์ชันเมื่อคีย์ผ่าน (ใส่สคริปต์ฟาร์มของคุณที่นี่) ]] --
+local function Success()
+    print("ยินดีต้อนรับสู่ RANKSHOPPLUS VIP!")
+    -- ตัวอย่างสคริปต์ฟาร์มของคุณ (ก๊อปมาวางต่อตรงนี้ได้เลย)
+    loadstring(game:HttpGet("https://pastebin.com/raw/THe9B40M"))() -- ลิงก์สคริปต์ฟาร์มเดิมของคุณ
+end
+
+-- [[ หน้าต่างกรอกคีย์ (UI) ]] --
+-- ระบบจะแสดงหน้าต่างให้ลูกค้าใส่ License Key ที่คุณสร้างจากเว็บ
+-- ถ้าคีย์ถูกต้องและยังไม่หมดอายุ ระบบจะเรียกฟังก์ชัน Success() ทันที
+
+KeyAuth:login() -- นี่คือคำสั่งเรียกหน้าต่าง Login ของ KeyAuth
+
+if KeyAuth.success then
+    Success()
+else
+    warn("เข้าสู่ระบบไม่สำเร็จ!")
+end
